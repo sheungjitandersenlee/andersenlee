@@ -26,8 +26,8 @@
   --ink:        #0a0022;    /* text on white project pages */
   --white:      #ffffff;
   --black:      #000000;
-  --red:        #ff0000;    /* hover highlight on white pages */
-  --yellow:     #f0b72a;    /* hover highlight on dark pages */
+  --red:        #ff0000;    /* click highlight on white pages */
+  --purple:     #942bea;    /* click highlight on dark pages */
   --text-muted: #636363;    /* dates, labels, credits (light bg) */
 
   /* ── Page gutters ──────────────────────────────────────────────────────
@@ -58,7 +58,6 @@
 @media (max-width: 1024px) {
   :root {
     --home-caption-gap: 128px;
-    --home-date-col: 38%;
   }
 }
 
@@ -96,9 +95,10 @@ body {
 body.theme-purple { --text-muted: #a1a1a1; }
 body.theme-light  { background: var(--white);  color: var(--ink); }
 
-/* hover highlight: yellow with black text on dark pages, red with white text on white pages */
-body { --hl-bg: var(--yellow); --hl-fg: var(--black); }
-body.theme-light { --hl-bg: var(--red); --hl-fg: var(--white); }
+/* click highlight: purple on dark pages, red on white pages, white text on both */
+body { --hl-bg: var(--purple); --hl-fg: var(--white); }
+body.theme-light { --hl-bg: var(--red); }
+
 body.theme-black  { background: var(--black);  color: var(--white); }
 body.theme-home   { background: var(--black);  color: var(--white); }
 /* the home painting behind a page that scrolls (about me): pinned to the
@@ -130,8 +130,10 @@ body.theme-painting::before, body.theme-purple::before {
   }
 }
 
-a { color: inherit; text-decoration: none; }
-a:hover, .portfolio__more:hover { background: var(--hl-bg); color: var(--hl-fg); }
+/* hover: a slight fade. click: a solid highlight block behind the text */
+a, .portfolio__more { color: inherit; text-decoration: none; transition: opacity 0.2s; }
+a:hover, .portfolio__more:hover { opacity: 0.85; }
+a:active, .portfolio__more:active { opacity: 1; background: var(--hl-bg); color: var(--hl-fg); }
 
 h1, h2, p, figure { margin: 0; font: inherit; }
 strong, b { font-weight: 500; }
@@ -190,9 +192,6 @@ body.theme-home {
     env(safe-area-inset-bottom) calc(var(--gutter-left) + env(safe-area-inset-left));
   overflow: hidden;
 }
-@media (max-width: 1024px) {
-  .home__caption { margin-left: calc(-1 * var(--gutter-left)); }
-}
 @media (max-width: 767px) {
   body.theme-home {
     background-image:
@@ -221,8 +220,6 @@ body.theme-home {
   .home > .home__experience, .home > .home__links, .home > .home__caption { margin-top: 0; }
   .home__gap { display: block; flex: 0 1 var(--home-section-gap); min-height: var(--s-s); }
   .home__gap--caption { flex: 1 1 var(--s-m); }
-  /* caption lines up with the text above it */
-  .home__caption { margin-left: 0; }
 }
 
 .home__identity,
@@ -299,10 +296,11 @@ body.theme-home {
   padding: 92px 60px 50px var(--gutter-left);
 }
 .portfolio__card img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-.portfolio__label { display: block; width: fit-content; margin-top: 9px; line-height: var(--lh); }
-/* hovering a card highlights only its title, never the image */
-.portfolio__card:hover { background: none; color: inherit; }
-.portfolio__card:hover .portfolio__label { background: var(--hl-bg); color: var(--hl-fg); }
+.portfolio__label { display: block; width: fit-content; margin-top: 9px; line-height: var(--lh); transition: opacity 0.2s; }
+/* a card fades and highlights only its title, never the image */
+.portfolio__card:hover, .portfolio__card:active { opacity: 1; background: none; color: inherit; }
+.portfolio__card:hover .portfolio__label { opacity: 0.85; }
+.portfolio__card:active .portfolio__label { opacity: 1; background: var(--hl-bg); color: var(--hl-fg); }
 .portfolio__card[hidden] { display: none; }/* "see all" sits on its own row under the cards, in the same text style */
 .portfolio__more {
   grid-column: 1 / -1;
