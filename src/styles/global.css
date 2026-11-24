@@ -26,8 +26,7 @@
   --ink:        #0a0022;    /* text on white project pages */
   --white:      #ffffff;
   --black:      #000000;
-  --red:        #ff0000;    /* click highlight on white pages */
-  --purple:     #942bea;    /* click highlight on dark pages */
+  --red:        #ff0000;    /* click highlight */
   --text-muted: #636363;    /* dates, labels, credits (light bg) */
 
   /* ── Page gutters ──────────────────────────────────────────────────────
@@ -95,9 +94,8 @@ body {
 body.theme-purple { --text-muted: #a1a1a1; }
 body.theme-light  { background: var(--white);  color: var(--ink); }
 
-/* click highlight: purple on dark pages, red on white pages, white text on both */
-body { --hl-bg: var(--purple); --hl-fg: var(--white); }
-body.theme-light { --hl-bg: var(--red); }
+/* click highlight: red with white text, on every page */
+body { --hl-bg: var(--red); --hl-fg: var(--white); }
 
 body.theme-black  { background: var(--black);  color: var(--white); }
 body.theme-home   { background: var(--black);  color: var(--white); }

@@ -24,12 +24,11 @@
           "img": "/images/web/render.webp",
           "alt": "",
           "ar": 1.341,
-          "source": "/images/full/render.png",
-          "box": 1.5
+          "source": "/images/full/render.png"
         }
       ]
     ],
-    "cols": 6
+    "cols": 4
   },
   "sections": [
     {
