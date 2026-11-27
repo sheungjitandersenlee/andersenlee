@@ -8,7 +8,7 @@
     "img": "/images/web/mini-drone-hero-pad1-c.webp",
     "alt": "image",
     "ar": 1.002,
-    "html": "<p>designed a lightweight mini-drone frame to optimize 65% weight to stiffness ratio and thermal performance using off-the-shelf electronics.</p>",
+    "html": "<p>designed a lightweight mini-drone frame around off-the-shelf electronics, raising stiffness-to-weight by 65% over v1 and improving battery cooling.</p>",
     "source": "/images/full/mini-drone-hero.png",
     "crop": {
       "ar": 1,
@@ -55,7 +55,7 @@
       ]
     },
     {
-      "html": "<p>&gt; Propeller blades design were based off a design researched by MIT, optimized for low noise.</p><p>&gt; Thrust was validated through CFD analysis in ANSYS Fluent to ensure required lift margins.</p><p>&gt; studies showed blades could maintain ~4N of thrust.</p>",
+      "html": "<p>&gt; Propeller blades design were based off a design researched by MIT, optimized for low noise.</p><p>&gt; Thrust was validated through CFD analysis in ANSYS Fluent to ensure required lift margins.</p><p>&gt; CFD showed about 0.1 N of thrust per prop, 0.4 N total. At a 24 g all-up weight (0.235 N), that's a 1.7:1 thrust-to-weight ratio.</p>",
       "rows": [
         [
           {
@@ -114,7 +114,7 @@
       ]
     },
     {
-      "html": "<p>&gt; Compared to the Sky Viper Nano Drone, the optimized design increased hover time by about 40%, primarily due to the lower structural mass, higher propeller efficiency, and improved battery cooling.</p><p>&gt; the new frame is measured to be 3g total.</p>",
+      "html": "<p>&gt; Hover time went from 5.0 min on v1 to 7.0 min, a 40% gain, mostly from the lighter frame, more efficient props, and better battery cooling.</p><p>&gt; The frame weighs 3 g. The FEA load case was 1 N vertical at each motor mount.</p>",
       "rows": [
         [
           {

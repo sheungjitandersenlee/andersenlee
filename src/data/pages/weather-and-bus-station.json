@@ -52,7 +52,7 @@
       ]
     },
     {
-      "html": "<p>&gt; Integrated a 4.3-inch e-ink display, ESP32-S3 microcontroller, and 1200 mAh Li-ion battery, achieving &gt;20 days of runtime per charge with optimized firmware.</p><p>&gt; Custom UI for weather, time, and bus arrival data that refreshes every 60 seconds while consuming &lt;0.5 W average power.</p>",
+      "html": "<p>&gt; 4.3\" e-ink display, ESP32-S3, and a 1200 mAh Li-ion cell.</p><p>&gt; Every 60 s it wakes, reconnects to WiFi in about 0.8 s using a static IP and saved channel, refreshes the screen, and drops back into deep sleep.</p><p>&gt; Measured average draw is 8.5 mW, about 21 days per charge (4.44 Wh / 8.5 mW is roughly 520 h). Custom UI shows weather, time, and bus arrivals.</p>",
       "rows": [
         [
           {

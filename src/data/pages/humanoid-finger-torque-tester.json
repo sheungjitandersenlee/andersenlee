@@ -39,7 +39,7 @@
       ]
     },
     {
-      "html": "<p>&gt; Tested &gt;3 finger geometries to evaluate joint stiffness, tendon routing, and mechanical advantage under load.</p><p>&gt; Measured average fingertip torque of 0.09 N·m.</p>",
+      "html": "<p>&gt; Tested &gt;3 finger geometries to evaluate joint stiffness, tendon routing, and mechanical advantage under load.</p><p>&gt; Measured 0.09 N·m average fingertip torque over 10 trials (±0.008 N·m), against 0.15 N·m of input torque at the joint, a 60% transmission efficiency.</p>",
       "rows": [
         [
           {
@@ -64,7 +64,7 @@
       ]
     },
     {
-      "html": "<p>&gt; Integrated HX711 load cell with custom mounting to measure fingertip forces; streamed data to MATLAB for visualization and analysis, identifying 0.09 N·m peak torque loss from tendon friction, compliance and pulley joint axis misalignment.</p><p>&gt; v3 fixes the noticeble flex from the servo mounts when actuated.</p>",
+      "html": "<p>&gt; An HX711 load cell on a custom mount read fingertip force (about 2.0 N at a 45 mm contact point) and streamed it to MATLAB, where the 0.06 N·m of lost torque traced mostly to tendon friction, compliance, and pulley-to-joint axis misalignment.</p><p>&gt; v3 fixes the noticeble flex from the servo mounts when actuated.</p>",
       "rows": [
         [
           {

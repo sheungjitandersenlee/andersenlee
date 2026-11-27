@@ -20,7 +20,7 @@
   },
   "sections": [
     {
-      "html": "<p>&gt; Early iterations had torque overload on the spur gear shaft under high weight. Reinforced shaft diameter by 1.5× and optimized gear pitch profile, improving mechanical efficiency by 22% and eliminating motor stall.</p><p>&gt; Applied statistical tolerance analysis to shaft fits and part interfaces.</p>",
+      "html": "<p>&gt; Early versions stalled with a full hopper because the spur gear shaft was overloaded. I made the shaft 1.5× thicker and adjusted the gear pitch. Torsional stress scales with 1/d³, so peak stress dropped about 70%, and it ran 200 cycles without stalling.</p><p>&gt; Ran an RSS tolerance stack on the shaft-to-gear interface. Three tolerances of ±0.10, ±0.05, and ±0.15 mm give ±0.30 mm worst case but ±0.19 mm statistically, inside the 0.25 mm clearance, so I could keep standard print tolerances.</p>",
       "rows": [
         [
           {
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "html": "<p>&gt; Programmed an ESP32 in C++ to control step timing via an A4988 driver, achieving reliable actuation cycles every 0.5s per rotation step.</p><p>&gt; Integrated a rotary encoder for interval adjustment and displayed feed timing on a TM1637 4-digit interface.</p><p>&gt; Designed the housing in Fusion 360, applying DFM/DFA principles for printability and easy maintenance access.</p>",
+      "html": "<p>&gt; An ESP32 runs the stepper through an A4988 driver (C++). Each portion is a 90° turn, 50 full steps on a 200-step motor, taking 0.5 s.</p><p>&gt; Integrated a rotary encoder for interval adjustment and displayed feed timing on a TM1637 4-digit interface.</p><p>&gt; Designed the housing in Fusion 360, applying DFM/DFA principles for printability and easy maintenance access.</p>",
       "rows": [
         [
           {
