@@ -1,0 +1,241 @@
+{
+  "title": "Overdrive + Wah Pedal",
+  "theme": "light",
+  "heading": "overdrive + wah pedal",
+  "date": "november 2026",
+  "back": "/projects/",
+  "intro": {
+    "img": "/images/web/IMG_6434.webp",
+    "alt": "playing guitar through the pedal into a fender champion 20, with the scope showing a picked note",
+    "ar": 0.75,
+    "html": "<p>a guitar pedal with a sweepable wah and a diode-clipping overdrive, built from op-amps on two 830-point breadboards. i designed the circuit, laid out every part by hole, then built and tested it one stage at a time with a function generator and a scope before plugging in a real guitar and amp.</p>",
+    "rows": [
+      [
+        {
+          "img": "/images/web/IMG_6419.webp",
+          "alt": "the finished breadboard: input jack at the top, output jack at the bottom right",
+          "ar": 0.75,
+          "box": 1
+        }
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "label": "final spec",
+      "html": "<p>&gt; input buffer and a 75 hz high-pass to cut rumble<br>&gt; wah: band-pass filter, peak sweeps from about 420 hz to 1.9 khz<br>&gt; gain from ×1 to ×11<br>&gt; diode clipping overdrive (1n4007 pair)<br>&gt; 1.6 khz low-pass with a tone control that blends in a bright path<br>&gt; volume, 1/4\" jacks in and out<br>&gt; ±15 v supply<br>&gt; built-in led probe for tracing the signal through each stage<br>&gt; four knobs: wah, gain, tone, volume. a dip switch picks wah or bypass.</p>"
+    },
+    {
+      "label": "signal chain",
+      "html": "<p>guitar → buffer (u1) → high-pass (u2) → wah (u3) or bypass → gain (u4) → clipper (u5) → low-pass and tone (u6) → output buffer (u7) → volume → amp</p><p>board a holds the first three stages and board b the last three, joined by the three power rails and one signal wire. u1, u4, u5, u6 and u8 are tl071cp single op-amps. u2 and u3 are dual op-amps and u7 is an lm358n, all running on half a with the unused half tied off.</p>"
+    },
+    {
+      "label": "schematic",
+      "html": "<p>&gt; stage 1, input buffer and 75 hz high-pass. u1 is a follower that gives the guitar a 1.12 megohm load. u2 is a unity-gain sallen-key high-pass: two 10 nf caps with 150 kohm and 300 kohm set the corner at 75 hz with q = 0.71.</p>",
+      "rows": [
+        [
+          {
+            "img": "/images/web/schematic-stage1-buffer-hpf.webp",
+            "alt": "stage 1: input buffer and 75 hz sallen-key high-pass",
+            "ar": 2.041
+          }
+        ]
+      ]
+    },
+    {
+      "close": true,
+      "html": "<p>&gt; stage 2, wah. the wah is an inverting multiple-feedback band-pass. the wah pot sits in the shunt leg, so turning it moves the centre frequency from about 420 hz (10 kohm) to 1.9 khz (0 ohm). peak gain is −r9 / 2r6 = −0.75. sw1 sends the wah to the next stage and sw2 bypasses it.</p>",
+      "rows": [
+        [
+          {
+            "img": "/images/web/schematic-stage2-wah.webp",
+            "alt": "stage 2: multiple-feedback band-pass wah and the wah / bypass switch",
+            "ar": 1.658,
+            "box": 1.561
+          }
+        ]
+      ]
+    },
+    {
+      "close": true,
+      "html": "<p>&gt; stage 3, gain. gain is 1 + rv2 / r10, so ×1 to ×11. c6 keeps the dc gain at 1, so offset doesn't get amplified.</p>",
+      "rows": [
+        [
+          {
+            "img": "/images/web/schematic-stage3-gain.webp",
+            "alt": "stage 3: non-inverting gain stage",
+            "ar": 1.151,
+            "box": 1.005
+          }
+        ]
+      ]
+    },
+    {
+      "close": true,
+      "html": "<p>&gt; stage 4, clipper. this is where the distortion happens. u5 is an inverting amp with a gain of 10, with two 1n4007s back to back across the feedback. once the output reaches about ±0.4 v the diodes conduct and flatten the tops of the wave. c7 cuts the gain below 1.6 khz, which keeps low notes tighter.</p>",
+      "rows": [
+        [
+          {
+            "img": "/images/web/schematic-stage4-clipper.webp",
+            "alt": "stage 4: diode clipper",
+            "ar": 1.691,
+            "box": 1.226
+          }
+        ]
+      ]
+    },
+    {
+      "close": true,
+      "html": "<p>&gt; stages 5 and 6, tone and output. clipping adds harsh high harmonics. u6 is a sallen-key low-pass at 1.6 khz with a gain of 2 to round them off. the tone pot blends that dark signal with a bright path through c8 and c11. u7 buffers the result before the volume pot and the output jack.</p>",
+      "rows": [
+        [
+          {
+            "img": "/images/web/schematic-stage5-6-tone-output.webp",
+            "alt": "stages 5 and 6: low-pass, tone control, output buffer and volume",
+            "ar": 2.4,
+            "box": 2.342
+          }
+        ]
+      ]
+    },
+    {
+      "close": true,
+      "html": "<p>&gt; led probe. a gain-of-101 amp driving a red and a green led back to back. touching its loose wire to a test point lights the leds if a signal is there, which made it quick to find a dead stage without the scope.</p>",
+      "rows": [
+        [
+          {
+            "img": "/images/web/schematic-led-probe.webp",
+            "alt": "led probe",
+            "ar": 2.078,
+            "box": 1.515
+          }
+        ]
+      ]
+    },
+    {
+      "close": true,
+      "html": "<p>&gt; power rails, decoupling and power leds.</p>",
+      "rows": [
+        [
+          {
+            "img": "/images/web/schematic-power.webp",
+            "alt": "power rails, decoupling and power leds",
+            "ar": 2.203,
+            "box": 1.692
+          }
+        ]
+      ]
+    },
+    {
+      "label": "layout",
+      "html": "<p>before building board b i laid out every part at its exact hole, with eleven test points (tp0 to tp10) marked so i could probe each stage.</p>",
+      "rows": [
+        [
+          {
+            "img": "/images/web/IMG_6418-rotated.webp",
+            "alt": "close-up of both boards",
+            "ar": 1.333
+          }
+        ]
+      ]
+    },
+    {
+      "label": "testing",
+      "html": "<p>i built one stage at a time and measured each filter with a sine from the function generator: scope channel 1 on the stage input, channel 2 on its output, and gain taken as vout / vin. i took three or four points in each pass band and stop band and five or six around each cutoff. the blue lines are the transfer functions from my calculations. the orange dots are what i measured.</p>",
+      "rows": [
+        [
+          {
+            "img": "/images/web/bode-hpf.webp",
+            "alt": "bode plot of the 75 hz high-pass: cutoff 75 hz designed, 77 hz measured",
+            "ar": 1.852
+          },
+          {
+            "img": "/images/web/bode-wah.webp",
+            "alt": "bode plot of the wah band-pass with the wah knob at 10 kohm: peak at 422 hz designed and measured",
+            "ar": 1.852
+          }
+        ],
+        [
+          {
+            "img": "/images/web/bode-clip.webp",
+            "alt": "bode plot of the clipper's input high-pass, measured with the diodes removed: 1.59 khz designed, 1.68 khz measured",
+            "ar": 1.852
+          },
+          {
+            "img": "/images/web/bode-lpf.webp",
+            "alt": "bode plot of the gain-of-2 low-pass: −3 db at 2.03 khz designed, 2.12 khz measured",
+            "ar": 1.852
+          }
+        ]
+      ]
+    },
+    {
+      "close": true,
+      "html": "<table class=\"project__table\"><thead><tr><th>stage</th><th>designed</th><th>measured</th><th>error</th></tr></thead><tbody><tr><td>high-pass cutoff</td><td>75.0 hz</td><td>77 hz</td><td>+3.0%</td></tr><tr><td>wah peak, wah at 10 kohm</td><td>422 hz</td><td>422 hz</td><td>0%</td></tr><tr><td>clipper input corner</td><td>1.59 khz</td><td>1.68 khz</td><td>+5.8%</td></tr><tr><td>low-pass −3 db point</td><td>2.03 khz</td><td>2.12 khz</td><td>+4.9%</td></tr></tbody></table><table class=\"project__table\"><thead><tr><th>gain</th><th>designed</th><th>measured</th></tr></thead><tbody><tr><td>u1 and u2 followers</td><td>1</td><td>0.983</td></tr><tr><td>wah at its peak</td><td>0.75</td><td>0.686</td></tr><tr><td>u4 gain, minimum to maximum</td><td>1 to 11</td><td>1.03 to 12</td></tr><tr><td>clipper at 10 khz, diodes removed</td><td>9.88</td><td>9.39</td></tr><tr><td>low-pass at 100 hz</td><td>2</td><td>1.98</td></tr><tr><td>led probe</td><td>101</td><td>108</td></tr></tbody></table><p class=\"break\"><a href=\"/files/Pedal_Lab_Report.pdf\" target=\"_blank\" rel=\"noopener\">full lab report with the derivations and every data point (pdf) (&gt;)</a></p><p class=\"break\">every cutoff landed within 6% of the design. the wah peak came in 8.5% low. its height depends only on r9 / 2r6, so that is within what two 5% resistors allow.</p><p>with the diodes back in, the clipper output measured 0.7 vpp at minimum gain and 0.9 vpp at maximum, lower than the ±0.6 v i first expected. the diodes only carry about 60 µa here, and at that current a 1n4007 conducts at around 0.4 v instead of 0.6 v. turning the gain up pushes more current through them, so the output only grows from 0.7 to 0.9 vpp.</p>",
+      "rows": [
+        [
+          {
+            "video": "/images/IMG_6427.mp4",
+            "alt": "scope during a picked note: 31 mvpp on channel 1 and 231 mvpp on channel 2",
+            "ar": 1.776,
+            "auto": false
+          },
+          {
+            "video": "/images/IMG_6429.mp4",
+            "alt": "a single note decaying on the scope",
+            "ar": 1.776,
+            "auto": false
+          }
+        ]
+      ]
+    },
+    {
+      "label": "problems",
+      "html": "<p>&gt; mixing single and dual op-amps. the layout was drawn for tl071 singles, where pin 7 is +15 v and pin 6 is the output. i ended up with dual op-amps for u2 and u3, then swapped an lm358n in for u7. on a dual, pin 8 is +15 v and pin 7 is an output, so the single wiring puts the supply straight onto an output. i rewired all three: +15 v to pin 8, the signal from pin 1, and the unused half tied off as a grounded follower.</p><p>&gt; the power leds. to test led2 i put it straight across ground and a rail with no resistor. it burned out and failed as a short, so the supply hit its current limit and every led flashed on at power-up, then went dark. pulling it out brought the others back. every led on this board needs its 10 kohm resistor in series.</p><p>&gt; the power supply. my first try used a jesverty sps-5011, a 13.8 v switching supply with several output posts. i tied one post's negative to another's positive to make ±v. the pedal sent loud noise into the amp, and after that the supply only ticked when it was connected. with the board unplugged, joining those two posts made it spark. the posts share one negative, so my link was a dead short and the pedal never had a −15 v rail. i moved to the lab's dual supply, with the two channels in series and the middle point wired to the ground rail.</p>",
+      "rows": [
+        [
+          {
+            "img": "/images/web/IMG_6416.webp",
+            "alt": "the jesverty switching supply wired to the board",
+            "ar": 1.333
+          },
+          {
+            "img": "/images/web/IMG_6417.webp",
+            "alt": "the jesverty switching supply",
+            "ar": 0.75,
+            "source": "/images/IMG_6417.jpg"
+          }
+        ]
+      ]
+    },
+    {
+      "label": "playing it",
+      "html": "<p>sound on.</p><p>&gt; wah sweep: sweeping the wah knob while playing. you can hear the resonant peak move up and down with the knob.</p><p>&gt; knobs and switch: switching between wah and bypass and turning the knobs while playing.</p>",
+      "rows": [
+        [
+          {
+            "img": "/images/web/IMG_6433.webp",
+            "alt": "the pedal on the bench with the fender champion 20",
+            "ar": 0.75
+          },
+          {
+            "video": "/images/IMG_6425.mp4",
+            "alt": "wah sweep",
+            "ar": 1.776,
+            "auto": false
+          },
+          {
+            "video": "/images/IMG_6426.mp4",
+            "alt": "knobs and switch",
+            "ar": 0.563,
+            "auto": false
+          }
+        ]
+      ]
+    },
+    {
+      "label": "next",
+      "html": "<p>&gt; move it from breadboards onto a pcb in an enclosure with real footswitches<br>&gt; run it from a single 9 v pedal adapter with a rail splitter instead of a ±15 v bench supply<br>&gt; a higher-gain option: a 560 kohm feedback resistor on the clipper and more bass into it</p>"
+    }
+  ]
+}

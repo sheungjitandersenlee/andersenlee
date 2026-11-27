@@ -371,6 +371,14 @@ body.theme-home {
 /* <p class="break">: a bigger gap above a paragraph, to separate groups of text */
 .project__text p.break { margin-top: var(--s-s); }
 .project__label { color: var(--text-muted); }
+/* tables in a section's text (e.g. designed vs measured): same text style,
+   no borders, muted column headings, 15px between columns and around tables */
+.project__table { border-collapse: collapse; font: inherit; letter-spacing: inherit; }
+.project__table th { font-weight: inherit; text-align: left; color: var(--text-muted); }
+.project__table td { text-align: left; vertical-align: top; }
+.project__table th, .project__table td { padding: 0 var(--s-s) 0 0; }
+.project__table th:last-child, .project__table td:last-child { padding-right: 0; }
+.project__text .project__table + * , .project__text * + .project__table { margin-top: var(--s-s); }
 
 /* intro: hero in columns 1-2, text right beside it in columns 3-8
    (30px from the image: the 15px column gap + 15px padding) */

@@ -3,6 +3,7 @@
 // Optional "box": lay the item out as a box of that aspect ratio and centre
 // the image inside it (for white-background images, where the extra white
 // around the picture is invisible on the page).
+// A video's "alt" becomes its aria-label.
 interface Props {
   item: { img?: string; video?: string; alt?: string; ar: number; box?: number; auto?: boolean };
   class?: string;
@@ -13,7 +14,7 @@ const fit = item.box ? ' media--contain' : '';
 <figure class={`media${fit} ${cls}`} style={`--ar:${item.box ?? item.ar}`}>
   {item.video
     ? item.auto
-      ? <video src={item.video} autoplay muted loop playsinline preload="metadata" />
-      : <video src={item.video} controls playsinline preload="metadata" />
+      ? <video src={item.video} autoplay muted loop playsinline preload="metadata" aria-label={item.alt} />
+      : <video src={item.video} controls playsinline preload="metadata" aria-label={item.alt} />
     : <img src={item.img} alt={item.alt ?? ''} loading="lazy" decoding="async" />}
 </figure>
