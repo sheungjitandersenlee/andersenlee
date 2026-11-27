@@ -28,7 +28,8 @@
         }
       ]
     ],
-    "cols": 4
+    "cols": 4,
+    "size": "normal"
   },
   "sections": [
     {

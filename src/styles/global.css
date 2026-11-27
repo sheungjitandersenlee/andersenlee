@@ -26,7 +26,6 @@
   --ink:        #0a0022;    /* text on white project pages */
   --white:      #ffffff;
   --black:      #000000;
-  --red:        #ff0000;    /* click highlight */
   --text-muted: #636363;    /* dates, labels, credits (light bg) */
 
   /* ── Page gutters ──────────────────────────────────────────────────────
@@ -94,8 +93,6 @@ body {
 body.theme-purple { --text-muted: #a1a1a1; }
 body.theme-light  { background: var(--white);  color: var(--ink); }
 
-/* click highlight: red with white text, on every page */
-body { --hl-bg: var(--red); --hl-fg: var(--white); }
 
 body.theme-black  { background: var(--black);  color: var(--white); }
 body.theme-home   { background: var(--black);  color: var(--white); }
@@ -128,10 +125,9 @@ body.theme-painting::before, body.theme-purple::before {
   }
 }
 
-/* hover: a slight fade. click: a solid highlight block behind the text */
+/* hover: a slight fade */
 a, .portfolio__more { color: inherit; text-decoration: none; transition: opacity 0.2s; }
 a:hover, .portfolio__more:hover { opacity: 0.85; }
-a:active, .portfolio__more:active { opacity: 1; background: var(--hl-bg); color: var(--hl-fg); }
 
 h1, h2, p, figure { margin: 0; font: inherit; }
 strong, b { font-weight: 500; }
@@ -294,11 +290,10 @@ body.theme-home {
   padding: 92px 60px 50px var(--gutter-left);
 }
 .portfolio__card img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-.portfolio__label { display: block; width: fit-content; margin-top: 9px; line-height: var(--lh); transition: opacity 0.2s; }
-/* a card fades and highlights only its title, never the image */
-.portfolio__card:hover, .portfolio__card:active { opacity: 1; background: none; color: inherit; }
+.portfolio__label { display: block; margin-top: 9px; line-height: var(--lh); transition: opacity 0.2s; }
+/* hovering a card fades only its title, never the image */
+.portfolio__card:hover { opacity: 1; }
 .portfolio__card:hover .portfolio__label { opacity: 0.85; }
-.portfolio__card:active .portfolio__label { opacity: 1; background: var(--hl-bg); color: var(--hl-fg); }
 .portfolio__card[hidden] { display: none; }/* "see all" sits on its own row under the cards, in the same text style */
 .portfolio__more {
   grid-column: 1 / -1;
@@ -334,7 +329,8 @@ body.theme-home {
   --header-gap:   var(--s-xs);
   --header-bottom: 0px;
   --header-h:     180px;          /* content starts 180px from the top */
-  --row-h:        300px;          /* every image row's height on desktop */
+  --row-h-base:   300px;          /* the standard image row height */
+  --row-h:        var(--row-h-base); /* every image row's height on desktop */
   --section-gap:  100px;          /* between sections (weeks); chosen, not on the scale */
   --gap:          var(--s-s);     /* grid column gap */
   /* --text-cols of 12 columns (6 by default), measured against the content width */
@@ -344,6 +340,9 @@ body.theme-home {
 .project--large { --row-h: 360px; }
 /* "size": "xl": rows for a page of a few big portrait photos (e.g. ashtray) */
 .project--xl { --row-h: 480px; }
+/* "size": "normal" on a section (or the intro) of a large/xl page: its
+   rows go back to the standard height */
+.project__rows--normal { --row-h: var(--row-h-base); }
 /* "spacing": "even": one 60px gap between the intro, its photos, every
    section, and each section's text and images */
 .project--even { --section-gap: var(--s-l); --intro-gap: var(--s-l); --text-gap: var(--s-l); }

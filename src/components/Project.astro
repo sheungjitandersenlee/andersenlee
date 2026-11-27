@@ -8,8 +8,8 @@
 // Page JSON (src/data/pages/<slug>.json):
 // {
 //   "title", "theme", "heading", "date", "back", "size"?: "large", "spacing"?: "even",
-//   "intro":    { "img"|"video"?, "alt"?, "ar"?, "html", "rows"?, "cols"? },
-//   "sections": [ { "close"?, "label"?, "html"?, "cols"?, "rows"?: [ [ { "img"|"video", "alt"?, "ar", "box"?, "crop"?, "auto"? }, ... ] ] } ]
+//   "intro":    { "img"|"video"?, "alt"?, "ar"?, "html", "rows"?, "cols"?, "size"?: "normal" },
+//   "sections": [ { "close"?, "label"?, "html"?, "cols"?, "size"?: "normal", "rows"?: [ [ { "img"|"video", "alt"?, "ar", "box"?, "crop"?, "auto"? }, ... ] ] } ]
 // }
 //
 // All spacing lives in global.css (.project rules). "ar" values are written by
@@ -54,7 +54,7 @@ const sectionStyle = (rows: any[][] = [], cols?: number) => {
           <div class="project__text project__intro-text" set:html={intro.html} />
         </div>
         {intro.rows?.length > 0 && (
-          <div class="project__rows" style={sectionStyle(intro.rows, intro.cols)}>
+          <div class={`project__rows${intro.size === 'normal' ? ' project__rows--normal' : ''}`} style={sectionStyle(intro.rows, intro.cols)}>
             {intro.rows.map((row: any[]) => (
               <div class="project__row" style={rowStyle(row)}>
                 {row.map((item) => <Media item={item} class="project__item" />)}
@@ -74,7 +74,7 @@ const sectionStyle = (rows: any[][] = [], cols?: number) => {
           </div>
         )}
         {s.rows?.length > 0 && (
-          <div class="project__rows" style={sectionStyle(s.rows, s.cols)}>
+          <div class={`project__rows${s.size === 'normal' ? ' project__rows--normal' : ''}`} style={sectionStyle(s.rows, s.cols)}>
             {s.rows.map((row: any[]) => (
               <div class="project__row" style={rowStyle(row)}>
                 {row.map((item) => <Media item={item} class="project__item" />)}
